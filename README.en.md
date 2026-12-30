@@ -1,47 +1,44 @@
 # Receivables aging assistant
 
-[Simplified Chinese](README.md) · English
+[简体中文](README.md) · English
 
-Review outstanding amounts, overdue aging and customer balances as of a selected date.
+Read outstanding amounts, overdue aging and customer balances as of a chosen date.
 
-Runs locally in your browser. No account or paid API is required. Demo data is fictional.
+Runs in your browser on this device. No sign-up and no paid API. The demo data is fictional.
 
-[Open online](https://tianchaodaxing-beep.github.io/pandao-receivables/?lang=en) · [Download](https://github.com/tianchaodaxing-beep/pandao-receivables/releases/latest) · [All projects](https://github.com/tianchaodaxing-beep/pandao-open-tools)
+[Use online](https://tianchaodaxing-beep.github.io/pandao-receivables/) · [Download](https://github.com/tianchaodaxing-beep/pandao-receivables/releases/latest) · [All tools](https://github.com/tianchaodaxing-beep/pandao-open-tools)
+
+![Preview](docs/preview.png)
 
 ## Getting started
 
-Download and extract the ZIP, then open `index.html`. On Windows you can double-click `Start-tool.cmd`. Keep the entire extracted folder together. Click **English** in the header; use the same button to return to Chinese. Language selection preserves current inputs. Use `?lang=en` for a direct English page.
+Download the release archive, unzip it and open `index.html`. On Windows you can also double-click `启动工具.cmd`. Keep the whole folder; copying only the HTML file will not work.
 
-1. Select an as-of date and one currency.
-2. Enter invoice ID, customer, due date, invoice amount and amount received, or import the template.
-3. Calculate aging, review customer balances and aging groups, then export details.
+1. Enter the as-of date and one currency.
+2. Edit or import invoice ID, customer, due date, invoice amount and amount received.
+3. Results recalculate live; invoices due within 7 days are flagged separately.
+4. Pick Chinese, English or Korean in the customer table, then copy a polite reminder or an overdue chase.
 
 ## Files and data
 
-Spreadsheet import supports `.xlsx`, `.xls`, `.csv` and `.tsv`. Only the first worksheet is read. A spreadsheet is limited to 20,000 rows and 10 MB. Text-file support varies by tool.
+Spreadsheets may be `.xlsx`, `.xls`, `.csv` or `.tsv`; only the first worksheet is read. One file holds at most 20,000 rows and 10 MB.
 
-Spreadsheet templates and export headers follow the selected language. Chinese and English template headers can both be imported. User-entered content and numeric results are retained as entered. Data is processed on your device and is not uploaded by the tool. External feedback links open GitHub. Export any data you need before closing: inputs are not saved automatically.
+Input is processed on this device and is never uploaded by the tool; external feedback links open GitHub. You keep the exported files. This version does not save input automatically, so export what you need before closing.
 
-## Supported scope
+## Scope
 
-Use one currency per spreadsheet. Amount received cannot exceed the invoice amount. Invoice IDs must be unique. Aging supports collection management and does not replace accounting.
+Invoice IDs must be unique and the amount received cannot exceed the invoice amount. The as-of date only drives the overdue day count; it never changes the invoices.
 
-## Development and licensing
+## Development and licence
 
-Run `npm test` with Node.js 20 or later. Using the page requires no Node.js installation or runtime dependency.
+Run `npm test` with Node.js 20 or newer. The page itself needs no Node.js and no dependencies.
 
-Version 1.0.5 fixes year-end date handling.
+1.1.0 rebuilds the interface and the maths: results recalculate live, the demo badge hides as soon as you edit, three cross-market presets and a one-step undo are added, and A4 white-paper printing is supported.
 
-Starting with version 1.0.5, the tool is free for personal and non-commercial use. Commercial use requires a separate written license. Contact [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com).
+Free for personal and non-commercial use. Commercial use requires a separate written licence from [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com). See [the licence](LICENSE).
 
-Version 1.0.4 and earlier releases retain their original MIT license.
+Releases up to 1.0.5 keep the licence they shipped with. The spreadsheet library licence is in [third-party notices](THIRD_PARTY_NOTICES.md).
 
-See the [license](LICENSE). SheetJS Community Edition 0.20.3 uses Apache-2.0. See [third-party notices](THIRD_PARTY_NOTICES.md).
+## Feedback and custom work
 
-## Feedback
-
-Use the [issue tracker](https://github.com/tianchaodaxing-beep/pandao-receivables/issues) to describe your use case and expected result. Use fictional examples in public reports; do not post customer data or credentials.
-
-## Contact
-
-Project enquiries and collaboration: [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com)
+[Open an issue or a custom request](https://github.com/tianchaodaxing-beep/pandao-receivables/issues)
