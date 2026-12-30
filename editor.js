@@ -226,8 +226,8 @@
     }
     function renderOutput(value){
       const p=params();
-      const ctx={records,params:p,filter:filterKey,setParams,setParam:(k,v)=>setParams({[k]:v}),snapshot,markEdited,recalc,applyPreset};
-      const nodes=[heroCard(config.hero?config.hero(value,p):null)];
+      const ctx={records,params:p,filter:filterKey,setParams,setParam:(k,v)=>setParams({[k]:v}),snapshot,markEdited,recalc,applyPreset,render,setFilter:(k)=>{filterKey=k||"";}};
+      const nodes=[heroCard(config.hero?config.hero(value,p):null)].filter(Boolean);
       if(config.filters&&config.filters.length){
         nodes.push(U.h("div",{class:"filter-pills",role:"group","aria-label":"筛选"},config.filters.map(f=>{
           const b=U.button(f.label,()=>{filterKey=f.key;if(lastValue)renderOutput(lastValue);else recalc();});
@@ -321,7 +321,7 @@
     document.addEventListener("DOMContentLoaded",moveLang);
     app.input.append(input,files);
     render();setSource("示例资料",true);recalc();
-    return {app,output,records:()=>records,recalc};
+    return {app,output,records:()=>records,recalc,render};
   }
   root.ToolEditor={workbench,bars,table,heading,card,stackedBar,cashChart,heroCard};
 })(globalThis);
